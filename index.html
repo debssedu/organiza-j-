@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f5fb"><title>OrganizaJá | Gerenciador de atividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar">
+  <a class="logo" href="#"><span class="logo-mark">✳</span> organiza<span>já</span></a>
+  <div class="workspace"><div class="workspace-avatar">D</div><div><b>Espaço de demonstração</b><small>Dados fictícios</small></div><span class="chevron">⌄</span></div>
+  <small class="nav-label">MENU</small>
+  <nav>
+   <button class="nav-link active" data-filter="all"><span>▦</span> Visão geral <i id="navTotal">0</i></button>
+   <button class="nav-link" data-filter="pending"><span>◷</span> Pendentes</button>
+   <button class="nav-link" data-filter="done"><span>✓</span> Concluídas</button>
+  </nav>
+  <div class="sidebar-note"><div class="note-icon">✦</div><b>Organize suas ideias.</b><p>Pequenas tarefas, grandes conquistas. Um passo de cada vez!</p><small>ORGANIZAJÁ • DEMO</small></div>
+  <div class="side-footer">Versão demonstrativa <b>v1.0</b></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="mobile-logo"><span class="logo-mark">✳</span> organiza<span>já</span></div><div class="crumb">Meu espaço <span>/</span> <b id="crumbName">Visão geral</b></div><div class="top-right"><span id="todayLabel"></span><div class="user-avatar">D</div></div></header>
+  <section class="welcome"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Olá! Vamos colocar tudo em ordem <span>✦</span></h1><p>Gerencie suas atividades de maneira simples e organizada.</p></div><button class="primary" id="newBtn"><span>＋</span> Novo registro</button></section>
+  <section class="stats">
+   <article class="stat"><div class="stat-head">Total de registros <span class="stat-icon violet">▤</span></div><strong id="statTotal">0</strong><small>Registros cadastrados</small><div class="stat-decoration"></div></article>
+   <article class="stat"><div class="stat-head">Pendentes <span class="stat-icon amber">◷</span></div><strong id="statPending">0</strong><small>Aguardando conclusão</small><div class="stat-line amber-line"><i id="pendingBar"></i></div></article>
+   <article class="stat"><div class="stat-head">Concluídos <span class="stat-icon green">✓</span></div><strong id="statDone">0</strong><small>Atividades finalizadas</small><div class="stat-line green-line"><i id="doneBar"></i></div></article>
+  </section>
+  <section class="records-card">
+   <div class="records-heading"><div><p class="eyebrow">GERENCIAMENTO</p><h2>Seus registros <span id="recordCount">0</span></h2></div><button class="outline" id="exportBtn">↧ <span>Exportar dados</span></button></div>
+   <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar por título, categoria ou descrição..."></label><select id="statusFilter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select><select id="categoryFilter" aria-label="Filtrar por categoria"><option value="all">Todas as categorias</option></select></div>
+   <div class="table-wrap"><table><thead><tr><th>ATIVIDADE</th><th>CATEGORIA</th><th>PRAZO</th><th>PRIORIDADE</th><th>STATUS</th><th class="actions-head">AÇÕES</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+   <div class="empty" id="empty"><div class="empty-symbol">✳</div><b>Nenhum registro encontrado</b><p>Experimente mudar os filtros ou cadastre uma nova atividade.</p><button class="primary small" id="emptyNew">＋ Cadastrar atividade</button></div>
+   <div class="table-footer"><span id="tableInfo">Exibindo 0 registros</span><button id="resetDemo">Restaurar dados de demonstração</button></div>
+  </section>
+  <footer>OrganizaJá <span>✳</span> Organize sua rotina com leveza.</footer>
+ </main>
+</div>
+<dialog id="recordDialog" class="dialog">
+ <form id="recordForm">
+  <div class="dialog-head"><div><p class="eyebrow">FORMULÁRIO DE REGISTRO</p><h2 id="dialogTitle">Cadastrar atividade</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+  <label for="title">Título da atividade <em>*</em></label><input id="title" maxlength="80" placeholder="Ex.: Organizar materiais de estudo" required>
+  <label for="description">Descrição</label><textarea id="description" rows="3" maxlength="220" placeholder="Descreva brevemente esta atividade..."></textarea>
+  <div class="form-grid"><div><label for="category">Categoria <em>*</em></label><select id="category" required><option>Estudos</option><option>Pessoal</option><option>Trabalho</option><option>Casa</option><option>Lazer</option></select></div><div><label for="date">Prazo</label><input id="date" type="date"></div></div>
+  <div class="form-grid"><div><label for="priority">Prioridade</label><select id="priority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></div><div><label for="status">Status</label><select id="status"><option value="pending">Pendente</option><option value="done">Concluído</option></select></div></div>
+  <div class="dialog-actions"><button type="button" class="cancel" id="cancelDialog">Cancelar</button><button class="primary" type="submit">Salvar registro <span>→</span></button></div>
+  <small class="demo-hint">✦ Formulário demonstrativo: utilize somente informações fictícias.</small>
+ </form>
+</dialog>
+<dialog id="deleteDialog" class="dialog confirm-dialog"><div class="delete-symbol">!</div><h2>Excluir registro?</h2><p>Esta ação removerá o registro demonstrativo. Deseja continuar?</p><div class="dialog-actions"><button class="cancel" id="keepRecord">Cancelar</button><button class="danger" id="confirmDelete">Sim, excluir</button></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
